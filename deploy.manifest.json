@@ -1,0 +1,38 @@
+{
+  "name": "pavelai-studio",
+  "version": "1.0.0",
+  "mode": "local-first-zero-key",
+  "runtime": {
+    "node": ">=22.0.0",
+    "port": 3000,
+    "entrypoint": "server.ts",
+    "buildCommand": "npm run build",
+    "startCommand": "NODE_ENV=production npm start"
+  },
+  "healthcheck": {
+    "path": "/api/health",
+    "intervalSeconds": 15,
+    "timeoutSeconds": 5,
+    "expectedStatus": 200
+  },
+  "zeroDowntime": {
+    "strategy": "start-first",
+    "gracefulShutdownSeconds": 20,
+    "persistentVolume": ".data"
+  },
+  "capabilities": {
+    "localFirstDefault": true,
+    "requiresExternalApiKeys": false,
+    "optionalProviders": [
+      "local_ollama",
+      "gemini",
+      "openrouter",
+      "openai",
+      "anthropic"
+    ],
+    "billingModes": [
+      "local_internal_ledger",
+      "stripe_webhook"
+    ]
+  }
+}

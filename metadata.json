@@ -1,0 +1,6 @@
+{
+  "name": "PavelAI Studio",
+  "description": "Komerční multi-tenantní řídicí centrum pro orchestraci AI misí, deterministický Task DAG, správu kreditů a zero-trust schvalování.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
